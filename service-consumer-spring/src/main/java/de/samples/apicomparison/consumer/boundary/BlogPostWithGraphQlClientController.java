@@ -25,7 +25,7 @@ public class BlogPostWithGraphQlClientController {
   private final BlogPostGraphQlClient blogPostApi;
 
   @GetMapping
-  public String showBlogPosts(final Model model) {
+  public Mono<String> showBlogPosts(final Model model) {
     //noinspection ReactiveStreamsUnusedPublisher
     model.addAttribute(
       "blogposts",
@@ -35,7 +35,7 @@ public class BlogPostWithGraphQlClientController {
         1
       )
     );
-    return "blog-graphql";
+    return Mono.just("blog-graphql");
   }
 
   // this does not work here ([SPR-16190]):

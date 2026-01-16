@@ -25,7 +25,7 @@ public class BlogPostWithSoapClientController {
   private final BlogPostSoapClient blogPostApi;
 
   @GetMapping
-  public String showBlogPosts(final Model model) {
+  public Mono<String> showBlogPosts(final Model model) {
     //noinspection ReactiveStreamsUnusedPublisher
     model.addAttribute(
       "blogposts",
@@ -35,7 +35,7 @@ public class BlogPostWithSoapClientController {
         1
       )
     );
-    return "blog-soap";
+    return Mono.just("blog-soap");
   }
 
   // this does not work here ([SPR-16190]):

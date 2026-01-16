@@ -4,7 +4,14 @@ import de.samples.apicomparison.provider.boundary.soap.mappers.BlogPostSoapStubM
 import de.samples.apicomparison.provider.domain.AuthorService;
 import de.samples.apicomparison.provider.domain.BlogPostService;
 import de.samples.apicomparison.provider.domain.NotFoundException;
-import de.samples.apicomparison.stubs.soap.messages.*;
+import de.samples.apicomparison.stubs.soap.messages.CreateBlogPostRequest;
+import de.samples.apicomparison.stubs.soap.messages.CreateBlogPostResponse;
+import de.samples.apicomparison.stubs.soap.messages.DeleteBlogPostRequest;
+import de.samples.apicomparison.stubs.soap.messages.DeleteBlogPostResponse;
+import de.samples.apicomparison.stubs.soap.messages.FindAllBlogPostsRequest;
+import de.samples.apicomparison.stubs.soap.messages.FindAllBlogPostsResponse;
+import de.samples.apicomparison.stubs.soap.messages.FindBlogPostByIdRequest;
+import de.samples.apicomparison.stubs.soap.messages.FindBlogPostByIdResponse;
 import de.samples.apicomparison.stubs.soap.service.BlogPostServiceInterface;
 import jakarta.validation.ValidationException;
 import lombok.RequiredArgsConstructor;
@@ -72,7 +79,6 @@ public class BlogPostSoapController implements BlogPostServiceInterface {
       final var author = this.authorService.findByIdOrThrow(authorId);
       newBlogPost.setAuthor(author);
     }
-    newBlogPost.setId(UUID.randomUUID());
     this.service.create(newBlogPost);
     final var response = new CreateBlogPostResponse();
     response.setBlogPost(this.mapper.map(newBlogPost));

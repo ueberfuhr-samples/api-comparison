@@ -25,7 +25,7 @@ public class BlogPostWithGrpcClientController {
   private final BlogPostGrpcClient blogPostApi;
 
   @GetMapping
-  public String showBlogPosts(final Model model) {
+  public Mono<String> showBlogPosts(final Model model) {
     //noinspection ReactiveStreamsUnusedPublisher
     model.addAttribute(
       "blogposts",
@@ -35,7 +35,7 @@ public class BlogPostWithGrpcClientController {
         1
       )
     );
-    return "blog-grpc";
+    return Mono.just("blog-grpc");
   }
 
   // this does not work here ([SPR-16190]):
