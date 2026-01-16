@@ -49,7 +49,7 @@
         <!-- but no WebMVC here, because this is the client -->
         <exclusion>
           <groupId>org.springframework.boot</groupId>
-          <artifactId>spring-boot-starter-web</artifactId>
+          <artifactId>spring-boot-starter-webmvc</artifactId>
         </exclusion>
       </exclusions>
     </dependency>

@@ -25,7 +25,7 @@ public class BlogPostWithRestClientController {
   private final BlogPostRestApiClient blogPostApi;
 
   @GetMapping
-  public String showBlogPosts(final Model model) {
+  public Mono<String> showBlogPosts(final Model model) {
     //noinspection ReactiveStreamsUnusedPublisher
     model.addAttribute(
       "blogposts",
@@ -35,7 +35,7 @@ public class BlogPostWithRestClientController {
         1
       )
     );
-    return "blog-rest";
+    return Mono.just("blog-rest");
   }
 
   // this does not work here ([SPR-16190]):
