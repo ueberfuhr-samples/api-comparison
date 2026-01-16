@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.2.0</version>
+    <version>4.0.1</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
   <groupId>de.samples.api-comparison</groupId>
@@ -15,9 +15,9 @@
   <description>Consumer for REST, GraphQL, SOAP and gRPC (implemented with Spring)</description>
   <properties>
     <java.version>21</java.version>
-    <org.mapstruct.version>1.5.5.Final</org.mapstruct.version>
+    <org.mapstruct.version>1.6.3</org.mapstruct.version>
     <thymeleaf-extras-java8time.version>3.0.4.RELEASE</thymeleaf-extras-java8time.version>
-    <grpc-spring-boot-starter.version>2.15.0.RELEASE</grpc-spring-boot-starter.version>
+    <grpc-spring-boot-starter.version>3.1.0.RELEASE</grpc-spring-boot-starter.version>
   </properties>
   <dependencies>
     <dependency>
